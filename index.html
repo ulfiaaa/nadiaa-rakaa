@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;800&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#4A1620;--ink:#FBF3E0;--gold:#E2B85A;--card:#FBF3E0;--cardInk:#4A1620}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#1b0709;font:16px/1.65 Nunito,sans-serif;display:grid;place-items:center;overflow:hidden;color:var(--ink)}
+.book{position:relative;width:min(100vw,480px);height:min(100dvh,900px);perspective:2000px;overflow:hidden;box-shadow:0 0 80px #000a}
+.page{position:absolute;inset:0;overflow:hidden;color:var(--ink);transform-origin:left center;transition:transform 1.1s cubic-bezier(.6,.05,.2,1),opacity .7s .25s;backface-visibility:hidden;
+background:radial-gradient(circle at 50% 0,#ffffff12,transparent 60%),var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%23E2B85A' stroke-opacity='.13'%3E%3Ccircle r='20'/%3E%3Ccircle cx='40' r='20'/%3E%3Ccircle cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='20' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E")}
+.page::after{content:"";position:absolute;inset:12px;border:1px solid var(--gold);border-radius:20px;opacity:.55;pointer-events:none;z-index:4;box-shadow:inset 0 0 0 5px #0000,inset 0 0 0 6px #E2B85A33}
+.page.past{transform:rotateY(-110deg);opacity:0;pointer-events:none;box-shadow:30px 0 60px #0007}.page.next{opacity:0;pointer-events:none;transform:scale(.96)}
+.inner{position:relative;z-index:3;height:100%;overflow-y:auto;padding:54px 30px 100px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;scrollbar-width:none}
+.inner::-webkit-scrollbar{display:none}.inner>*{flex-shrink:0}.inner::before,.inner::after{content:"";margin:auto}.inner.end::after{display:none}
+.r{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s;transition-delay:calc(var(--i)*.13s + .55s)}
+.cur .r{opacity:1;transform:none}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+h2{font-size:2.3rem;font-weight:700;background:linear-gradient(90deg,#B8832A,#FFE9A8,#B8832A);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.script{font-family:'Great Vibes',cursive;color:var(--gold);font-weight:400}
+.sm{font-size:.92rem;opacity:.9}.it{font:italic 500 1.15rem 'Cormorant Garamond',serif}
+.orn{width:150px;height:14px;position:relative}.orn::before{content:"";position:absolute;top:6px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.orn::after{content:"✦";position:absolute;left:50%;top:-4px;transform:translateX(-50%);color:var(--gold);background:var(--bg);padding:0 8px;font-size:.8rem}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--gold);color:#3a1018;border:0;border-radius:99px;padding:12px 26px;font:800 .95rem Nunito;cursor:pointer;text-decoration:none;box-shadow:0 6px 20px #0006;transition:transform .25s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px) scale(1.04)}.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:#fff6;transform:skewX(-20deg);animation:glint 3.5s infinite}
+@keyframes glint{60%,100%{left:130%}}.btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none}
+.card{background:var(--card);color:var(--cardInk);border-radius:22px;padding:18px 20px;width:100%;box-shadow:0 10px 30px #0005;border:1px solid var(--gold);text-align:center}
+.card h3{font-size:1.6rem}
+/* cover */
+.cover .bgimg{position:absolute;inset:0;background:linear-gradient(160deg,#7a2433,#2a0a10 70%)}
+.cover .bgimg img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14) translate(-2%,-2%)}}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(#0000 62%,#2a0a1099 84%,#2a0a10e6);z-index:2}.cover .inner{padding:30px 30px 34px;gap:4px}.cover .inner p{font-size:.78rem}.cover .inner .it{font-size:.9rem}.cover .btn{padding:8px 22px;font-size:.8rem;margin-top:8px}
+.cover h1{font-family:'Great Vibes',cursive;font-size:2.3rem;line-height:1.1;font-weight:400;color:#fff;text-shadow:0 3px 14px #000a}
+.guest{font:700 1.1rem 'Cormorant Garamond',serif;color:#fff}
+/* sparkles */
+.deco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.sp{position:absolute;bottom:-12px;border-radius:50%;background:var(--gold);opacity:0;animation:rise var(--d) linear infinite;animation-delay:var(--l);box-shadow:0 0 8px var(--gold)}
+@keyframes rise{10%{opacity:.9}90%{opacity:.6}100%{transform:translate(var(--x),-95vh) scale(.4);opacity:0}}
+/* countdown */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.cd div{border:1.5px solid var(--gold);border-radius:16px 16px 16px 4px;padding:12px 0;background:#ffffff0d;backdrop-filter:blur(4px)}
+.cd b{display:block;font:700 2rem/1 'Cormorant Garamond',serif;color:var(--gold)}.cd small{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.cd div:last-child b{animation:bump 1s infinite}@keyframes bump{0%{transform:scale(1.3)}30%,100%{transform:none}}
+/* couple */
+.pp{display:flex;align-items:center;gap:16px;text-align:left;width:100%}
+.arch{width:128px;height:170px;flex:none;border-radius:64px 64px 14px 14px;border:2px solid var(--gold);overflow:hidden;position:relative;background:linear-gradient(160deg,#9b3c4d,#4a1620);display:grid;place-items:center;color:var(--gold);box-shadow:0 0 0 5px #E2B85A22,0 10px 24px #0006;animation:fl 5s ease-in-out infinite}
+.pp:nth-of-type(2n) .arch{animation-delay:-2.5s}.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes fl{50%{transform:translateY(-7px)}}
+.pp .script{font-size:2.3rem;line-height:1}.pp b{display:block;font:700 1.05rem 'Cormorant Garamond',serif}.pp a{color:var(--gold);font-size:.85rem;text-decoration:none}
+.ar{font:1.65rem/2.1 Amiri,serif;direction:rtl}
+/* maps, story */
+iframe{width:100%;height:210px;border:2px solid var(--gold);border-radius:20px;filter:sepia(.25)}
+.tl{width:100%;display:grid;gap:14px;text-align:left}.tl .card{text-align:left}.tl h3{color:#8a5a14}.tl p{font-size:.92rem}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:100%}
+.gal .ph{aspect-ratio:1;border-radius:12px;border:1px solid var(--gold);overflow:hidden;position:relative;display:grid;place-items:center;color:var(--gold);background:linear-gradient(160deg,#9b3c4d,#3a0f18);cursor:zoom-in;transition:transform .3s}
+.gal .ph:nth-child(3n+2){transform:translateY(12px)}.gal .ph:hover{transform:scale(1.07) rotate(-2deg);z-index:2}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lb{position:fixed;inset:0;background:#000d;z-index:99;display:none;place-items:center}#lb.on{display:grid}#lb img{max-width:94vw;max-height:88vh;border-radius:12px;border:2px solid var(--gold)}
+/* forms */
+input,select,textarea{width:100%;padding:11px 14px;border:1.5px solid var(--gold);border-radius:14px;font:inherit;background:#ffffff14;color:var(--ink);margin-bottom:8px}
+select option{color:#000}::placeholder{color:#fbf3e099}
+.ws{width:100%;max-height:190px;overflow:auto;display:grid;gap:8px;text-align:left;scrollbar-width:thin}
+.ws div{background:#ffffff12;border-left:3px solid var(--gold);border-radius:4px 14px 14px 4px;padding:8px 12px;font-size:.88rem}.ws b{color:var(--gold)}
+.credit{margin-top:22px;display:inline-block;font-size:.72rem;line-height:1.5;color:var(--ink);opacity:.6;text-decoration:none;border:1px solid #E2B85A55;border-radius:99px;padding:6px 16px;transition:.3s}
+.credit b{color:var(--gold);font-weight:600}
+.credit:hover{opacity:1;border-color:var(--gold)}
+.wa{width:1.1em;height:1.1em;vertical-align:-.2em;fill:currentColor;transition:.3s}
+.credit:hover .wa{fill:#25D366}
+.bgphoto{position:absolute;inset:0;z-index:0;background:linear-gradient(160deg,#7a2433,#000)}
+.bgphoto img{width:100%;height:100%;object-fit:cover;object-position:top;animation:kb 18s ease-in-out infinite alternate}
+.shade2{position:absolute;inset:0;z-index:2;background:linear-gradient(#0000 20%,#000a 55%,#000 88%)}
+/* nav */
+.nav{position:absolute;bottom:20px;left:0;right:0;z-index:9;display:flex;justify-content:center;align-items:center;gap:14px}
+.nav button,#mus{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);background:#2a0a10cc;color:var(--gold);font-size:1.2rem;cursor:pointer}
+.dots{display:flex;gap:5px}.dots i{width:6px;height:6px;border-radius:50%;background:#E2B85A55;transition:.4s}.dots i.on{background:var(--gold);width:20px;border-radius:9px}
+#mus{position:absolute;top:22px;right:22px;z-index:10;width:34px;height:34px;font-size:.95rem}#mus.on{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.hide-nav .nav{display:none}
+.book.scroll{perspective:none;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;scroll-snap-type:y proximity}.book.scroll::-webkit-scrollbar{display:none}
+.book.scroll .page{position:relative;inset:auto;height:auto;transform:none!important;opacity:1!important;transition:none;scroll-snap-align:start;overflow:hidden}
+.book.scroll .inner{height:auto;min-height:min(100dvh,900px);overflow:visible;padding:70px 30px 70px}
+.book.scroll .page.cover,.book.scroll .cover .inner{height:min(100dvh,900px)}.book.scroll .cover .inner{padding:30px 30px 40px}
+.book.scroll .nav{display:none}.book.scroll #mus{position:fixed;right:max(22px,calc(50vw - 218px))}
+.book.slide{perspective:none}.book.slide .page{transform-origin:center;transition:transform .8s cubic-bezier(.7,0,.2,1)}.book.slide .page.past{transform:translateX(-100%);opacity:1;box-shadow:none}.book.slide .page.next{transform:translateX(100%);opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style></head>
+<body>
+<div class="book" id="b"></div>
+<div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
+<script src="data.js"></script>
+<script>/* data contoh: dipakai kalau data.js tidak terbaca (mis. di preview) */
+/* ===== DATA KLIEN — hanya file ini yang diedit per pasangan ===== */
+const DEMO={
+  theme:{bg:"#4A1620",ink:"#FBF3E0",gold:"#E2B85A",card:"#FBF3E0",cardInk:"#4A1620"}, // ganti warna = ganti tema
+  couple:"Nadia & Raka",
+  mode:"scroll",                    // "scroll" = gulir ke bawah, "slide" = geser kiri-kanan, "book" = flip halaman
+
+  cover:"img/cover.jpeg",            // foto cover (portrait). Kosong = tampil gradasi
+  endPhoto:"img/2.jpeg",       // foto latar halaman penutup. Kosong = hitam polos
+  music:"Kabagyan - Sadewok ( Official Music Video).mp3",
+  date:"2027-03-20T08:00:00+07:00", dateText:"Sabtu, 20 Maret 2027",
+  intro:"Tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:",
+  bride:{name:"Nadia",full:"Nadia Putri Anindya, S.Ked.",parents:"Putri pertama dari Bpk. Ahmad & Ibu Siti",ig:"nadia",photo:"img/bride.jpg"},
+  groom:{name:"Raka",full:"Raka Pratama, S.H.",parents:"Putra kedua dari Bpk. Budi & Ibu Ratna",ig:"raka",photo:"img/groom.jpg"},
+  ayat:{ar:"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
+        id:"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antara kamu rasa kasih dan sayang.",src:"QS. Ar-Rum: 21"},
+  events:[
+    {t:"Akad Nikah",d:"Sabtu, 20 Maret 2027",h:"08.00 – 10.00 WIB",place:"Masjid Al-Ikhlas",address:"Jl. Melati No. 12, Jakarta Selatan",map:"https://maps.google.com/?q=Monas+Jakarta"},
+    {t:"Resepsi",d:"Sabtu, 20 Maret 2027",h:"11.00 – Selesai",place:"Gedung Serbaguna Melati",address:"Jl. Melati No. 14, Jakarta Selatan",map:"https://maps.google.com/?q=Monas+Jakarta"}],
+  mapQuery:"Monas Jakarta",          // untuk peta tersemat
+  story:[
+    {y:"Awal Pertemuan",txt:"Kami dipertemukan lewat seorang teman dalam sebuah acara sederhana. Perkenalan singkat itu ternyata awal dari perjalanan panjang."},
+    {y:"Tumbuh Bersama",txt:"Dari obrolan ringan menjadi tawa panjang, dari nyaman menjadi cinta. Kami belajar saling menerima dan bertumbuh."},
+    {y:"Janji Setia",txt:"Dengan restu orang tua dan ridha Allah SWT, kami memantapkan hati melangkah ke jenjang pernikahan."}],
+  gallery:["img/1.jpeg", "img/2.jpeg", "img/3.jpeg","img/1.jpeg", "img/2.jpeg", "img/3.jpeg"],                         // mis. ["img/g1.jpg","img/g2.jpg",...]; kosong = placeholder
+  gift:{text:"Doa restu Anda adalah karunia terbesar bagi kami. Namun jika ingin memberi tanda kasih, dapat melalui:",
+    banks:[{b:"BCA",n:"1234567890",a:"Nadia Putri"},{b:"DANA",n:"081234567890",a:"Raka Pratama"}],
+    address:"Jl. Melati No. 12, Jakarta Selatan 12345"},
+  onlyInvited:false,                   // ucapan hanya untuk yang membuka link ?to=
+  gsUrl:"https://script.google.com/macros/s/AKfycbyycqpK9Q_4LMQv26YcwhZnf8954Xg7ViclObN-uFmV1Yj-vDX5J5_Lop_ZSr19Hx5pxQ/exec",                           // URL Web App Google Apps Script
+  wa:"6285788381449", waText:"Halo, saya tertarik membuat undangan digital", credit:"Nama Jasamu"
+};
+</script>
+<script>
+const C=window.C||DEMO;
+const $=(s,r=document)=>r.querySelector(s),q=new URLSearchParams(location.search),to=(q.get("to")||"").trim();
+for(const k in C.theme)document.documentElement.style.setProperty("--"+k,C.theme[k]);
+document.title="The Wedding of "+C.couple;
+const E=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ph=(src,cls="")=>`<div class="${cls} ph"><span>✦</span>${src?`<img src="${E(src)}" alt="" onerror="this.remove()">`:""}</div>`;
+const fmt=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,""),d0=new Date(C.date);
+const cal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Pernikahan "+C.couple)}&dates=${fmt(d0)}/${fmt(new Date(+d0+3*36e5))}&location=${encodeURIComponent(C.events[0].address)}`;
+const person=p=>`<div class="pp">${ph(p.photo,"arch")}<div><div class="script">${E(p.name)}</div><b>${E(p.full)}</b><p class="sm">${E(p.parents)}</p>${p.ig?`<a target="_blank" href="https://instagram.com/${E(p.ig)}">@${E(p.ig)}</a>`:""}</div></div>`;
+const locked=C.onlyInvited&&!to;
+const pages=[
+`<div class="bgimg">${C.cover?`<img src="${E(C.cover)}" alt="" onerror="this.remove()">`:""}</div><div class="shade"></div><div class="inner end"><p>The Wedding of</p><h1>${E(C.couple)}</h1><p class="it">Kepada Bapak/Ibu/Saudara/i</p><div class="guest">${E(to||"Tamu Undangan")}</div><button class="btn" onclick="openInv()">✉ Buka Undangan</button></div>`,
+`<div class="inner"><p class="script" style="font-size:1.8rem">Save the Date</p><h2>Menuju Hari Bahagia</h2><div class="orn"></div><p class="it">${E(C.dateText)}</p><div class="cd" id="cd"></div><a class="btn ghost" target="_blank" href="${cal}">Simpan di Kalender</a></div>`,
+`<div class="inner"><h2>Bride & Groom</h2><p class="sm">${E(C.intro)}</p>${person(C.bride)}<div class="script" style="font-size:2.6rem">&</div>${person(C.groom)}</div>`,
+`<div class="inner"><p class="script" style="font-size:1.8rem">Bismillahirrahmanirrahim</p><p class="ar">${C.ayat.ar}</p><div class="orn"></div><p class="it">“${E(C.ayat.id)}”</p><b style="color:var(--gold)">${E(C.ayat.src)}</b></div>`,
+`<div class="inner"><h2>Wedding Event</h2>${C.events.map(e=>`<div class="card"><h3>${E(e.t)}</h3><p><b>${E(e.d)}</b><br>Pukul ${E(e.h)}</p><p class="sm" style="margin:6px 0 10px"><b>${E(e.place)}</b><br>${E(e.address)}</p><a class="btn" style="padding:8px 20px" target="_blank" href="${E(e.map)}">📍 Lihat Lokasi</a></div>`).join("")}</div>`,
+`<div class="inner"><h2>Lokasi Acara</h2><iframe loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(C.mapQuery)}&output=embed"></iframe><p class="sm"><b>${E(C.events[1]?.place||C.events[0].place)}</b><br>${E(C.events[1]?.address||C.events[0].address)}</p><a class="btn" target="_blank" href="${E(C.events[0].map)}">📍 Buka Google Maps</a></div>`,
+`<div class="inner"><h2>Love Story</h2><div class="orn"></div><div class="tl">${C.story.map(s=>`<div class="card"><h3>${E(s.y)}</h3><p>${E(s.txt)}</p></div>`).join("")}</div></div>`,
+`<div class="inner"><h2>Wedding Gallery</h2><div class="gal">${(C.gallery.length?C.gallery:Array(9).fill("")).map(g=>ph(g).replace('class="  ph"','class="ph"').replace('<div class=" ph"',`<div class="ph" ${g?`onclick="zoom('${E(g)}')"`:""}`)).join("")}</div></div>`,
+`<div class="inner"><h2>Wedding Gift</h2><p class="sm">${E(C.gift.text)}</p>${C.gift.banks.map(k=>`<div class="card"><b>${E(k.b)}</b> a.n. ${E(k.a)}<br><span style="font:700 1.5rem 'Cormorant Garamond',serif">${E(k.n)}</span><br><button class="btn" style="padding:6px 16px;margin-top:6px" onclick="cp('${E(k.n)}',this)">Salin Nomor</button></div>`).join("")}<div class="card"><b>🎁 Kirim Hadiah</b><br><span class="sm">${E(C.gift.address)}</span><br><button class="btn" style="padding:6px 16px;margin-top:6px" onclick="cp('${E(C.gift.address)}',this)">Salin Alamat</button></div></div>`,
+`<div class="inner" style="gap:8px"><h2>Doa & Ucapan</h2>${locked?`<p class="sm">Ucapan khusus tamu undangan. Silakan buka undangan lewat link yang dikirimkan.</p>`:`<div style="width:100%"><input id="fn" placeholder="Nama" value="${E(to)}" ${to?"readonly":""}><select id="fa"><option>Hadir</option><option>Tidak hadir</option><option>Masih ragu</option></select><textarea id="ft" rows="3" placeholder="Tulis doa & ucapan…"></textarea><button class="btn" onclick="send()">Kirim Ucapan</button></div>`}<div class="ws" id="ws"></div></div>`,
+`<div class="bgphoto">${C.endPhoto?`<img src="${E(C.endPhoto)}" alt="" onerror="this.remove()">`:""}</div><div class="shade2"></div><div class="inner end"><p class="script" style="font-size:2rem">Terima Kasih</p><p>Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><p class="it">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p><h1 class="script" style="font-size:3rem">${E(C.couple)}</h1><a class="credit" target="_blank" href="https://wa.me/${E(C.wa)}?text=${encodeURIComponent(C.waText)}">Dibuat oleh <b>${E(C.credit)}</b> · <svg class="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Pesan undangan serupa</a>`
+];
+const bk=$("#b");
+bk.innerHTML=pages.map((h,k)=>`<section class="page ${k?"":"cover"}">${h}</section>`).join("")+`<button id="mus" onclick="mus()" aria-label="Musik">♪</button><div class="nav"><button onclick="go(i-1)">‹</button><div class="dots">${pages.map(()=>"<i></i>").join("")}</div><button onclick="go(i+1)">›</button></div>`;
+bk.classList.toggle("slide",C.mode==="slide");bk.classList.toggle("scroll",C.mode==="scroll");
+const ps=[...bk.querySelectorAll(".page")],dots=[...bk.querySelectorAll(".dots i")];let i=0;
+ps.forEach(p=>{[...p.querySelector(".inner").children].forEach((c,k)=>{c.classList.add("r");c.style.setProperty("--i",k)});
+ const d=document.createElement("div");d.className="deco";d.innerHTML=Array.from({length:12},()=>`<span class="sp" style="left:${Math.random()*100}%;width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;--d:${7+Math.random()*8}s;--l:${-Math.random()*12}s;--x:${(Math.random()-.5)*60}px"></span>`).join("");p.prepend(d)});
+const SC=C.mode==="scroll";
+function go(n){i=Math.max(0,Math.min(ps.length-1,n));if(SC){ps[i].scrollIntoView({behavior:"smooth"});return}ps.forEach((p,k)=>p.className="page "+(k?"":"cover ")+(k<i?"past":k>i?"next":"cur"));dots.forEach((d,k)=>d.classList.toggle("on",k===i));bk.classList.toggle("hide-nav",i===0)}
+if(SC){bk.style.overflowY="hidden";ps[0].classList.add("cur");const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("cur")),{root:bk,rootMargin:"0px 0px -18% 0px"});ps.forEach(p=>io.observe(p))}else go(0);
+addEventListener("keydown",e=>{if(SC)return;if(e.key=="ArrowRight")go(i+1);if(e.key=="ArrowLeft")go(i-1)});
+let sx=0;bk.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});bk.addEventListener("touchend",e=>{if(SC)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)go(i+(d<0?1:-1))});
+/* musik */
+const bgm=new Audio(C.music);bgm.loop=true;bgm.volume=.6;
+function mus(){const b=$("#mus");if(bgm.paused){bgm.play().then(()=>b.classList.add("on")).catch(()=>{})}else{bgm.pause();b.classList.remove("on")}}
+function openInv(){if(SC)bk.style.overflowY="auto";go(1);if(bgm.paused)mus();post({type:"open",nama:to})}
+/* util */
+function zoom(s){$("#lb img").src=s;$("#lb").classList.add("on")}
+function cp(t,b){navigator.clipboard.writeText(t);const o=b.textContent;b.textContent="Tersalin ✓";setTimeout(()=>b.textContent=o,1800)}
+setInterval(()=>{let s=Math.max(0,(d0-Date.now())/1e3|0);$("#cd").innerHTML=[["Hari",86400],["Jam",3600],["Menit",60],["Detik",1]].map(([l,m])=>{const x=s/m|0;s-=x*m;return`<div><b>${String(x).padStart(2,"0")}</b><small>${l}</small></div>`}).join("")},1000);
+/* database Google Sheets */
+function post(o){if(C.gsUrl&&(o.nama||o.type!="open"))fetch(C.gsUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)}).catch(()=>{})}
+let list=[];const draw=()=>$("#ws").innerHTML=list.length?list.map(w=>`<div><b>${E(w.nama)}</b> · <small>${E(w.hadir||"")}</small><br>${E(w.ucapan)}</div>`).join(""):"<p class='sm'>Jadilah yang pertama mengirim doa 💌</p>";
+(async()=>{try{if(C.gsUrl)list=await(await fetch(C.gsUrl)).json();else list=JSON.parse(localStorage.w||"[]")}catch(e){}draw()})();
+function send(){const w={type:"wish",nama:$("#fn").value.trim(),hadir:$("#fa").value,ucapan:$("#ft").value.trim()};if(!w.nama||!w.ucapan)return alert("Isi nama dan ucapan dulu ya");
+ list.unshift(w);draw();$("#ft").value="";if(C.gsUrl)post(w);else try{localStorage.w=JSON.stringify(list)}catch(e){}}
+</script></body></html>
